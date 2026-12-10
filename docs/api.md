@@ -1,0 +1,57 @@
+# CampusOS API Contract (`/api/v1`)
+
+All endpoints return a consistent JSON envelope:
+
+- Success: `{ "success": true, "data": ..., "meta": ... }`
+- Error: `{ "success": false, "error": { "code": "...", "message": "...", "fieldErrors": ... } }`
+
+## Implemented Endpoints (Phases 2–6)
+
+- **Health**:
+  - `GET /api/v1/health` — Returns service health status, environment, and UTC ISO timestamp.
+  - `GET /api/v1/health/db` — Verifies live PostgreSQL connectivity via Prisma.
+- **Auth (`/api/v1/auth`)**:
+  - `POST /api/v1/auth/register` — Register a new `PENDING_VERIFICATION` account with email + password and set `HttpOnly` auth cookies.
+  - `POST /api/v1/auth/login` — Authenticate with email + password and set rotated `HttpOnly` cookies.
+  - `POST /api/v1/auth/google` — Verify Google ID token server-side and issue session cookies.
+  - `POST /api/v1/auth/refresh` — Rotate `campusos_refresh` token and detect token reuse.
+  - `POST /api/v1/auth/logout` — Revoke current refresh token and clear cookies.
+  - `GET /api/v1/auth/me` — Return sanitized profile, roles, permissions, and onboarding status.
+  - `POST /api/v1/auth/forgot-password` / `POST /api/v1/auth/reset-password` — Non-enumerating password reset flow.
+- **Users, Profiles & Departments (`/api/v1/users`, `/api/v1/departments`, `/api/v1/files`)**:
+  - `GET /api/v1/departments` — List active departments (`?includeInactive=true` requires admin).
+  - `POST /api/v1/departments` & `PATCH /api/v1/departments/:id` — Create, edit, or deactivate departments (`SUPER_ADMIN` only, audited).
+  - `GET /api/v1/users/me` — Fetch own user + student/faculty profile.
+  - `PATCH /api/v1/users/me` — Edit permitted self fields (`name`, `bio`, `interests`, `skills`, `officeLocation`); restricted fields rejected.
+  - `POST /api/v1/users/me/avatar` — Upload PNG/JPEG/WebP avatar (`<= 2 MB`, magic-byte validated, saved to `FileMetadata`).
+  - `GET /api/v1/files/avatars/:filename` — Serve uploaded avatars with `X-Content-Type-Options: nosniff`.
+  - `POST /api/v1/users/me/onboarding` — Submit student or faculty onboarding details.
+  - `GET /api/v1/users/students` — Authorized student directory (`SUPER_ADMIN` or department-scoped `FACULTY` / `DEPARTMENT_ADMIN`).
+  - `GET /api/v1/users` — List users (`SUPER_ADMIN` campus-wide or `DEPARTMENT_ADMIN` strictly scoped to assigned department).
+  - `PATCH /api/v1/users/:id/status` — Approve, reject, or disable users (`SUPER_ADMIN` or department-scoped `DEPARTMENT_ADMIN`), audited in `AuditLog`.
+  - `PUT /api/v1/users/:id/roles` — Assign/update scoped `UserRole` records (`SUPER_ADMIN` only), audited in `AuditLog`.
+- **Announcements (`/api/v1/announcements`)**:
+  - `GET /api/v1/announcements` — List announcements (`feed` enforces audience & active window; `mine` lists author items; `pending` lists scoped approval queue; `all` for `SUPER_ADMIN`).
+  - `GET /api/v1/announcements/:id` — Retrieve announcement only if user matches intended audience or holds author/approver scope.
+  - `POST /api/v1/announcements` & `PATCH /api/v1/announcements/:id` — Create/edit drafts with audience rules (`ALL`, `STUDENTS`, `FACULTY`, `DEPARTMENT`, `ACADEMIC_YEAR`, `CLUB`).
+  - `POST /api/v1/announcements/:id/attachments` — Attach PNG/JPEG/WebP/PDF (`<= 5 MB`) to drafts.
+  - `POST /api/v1/announcements/:id/{submit,approve,reject,publish,archive}` — Controlled state transitions with `AuditLog` and targeted in-app `Notification` dispatch.
+- **Events & QR Attendance (`/api/v1/events`)**:
+  - `GET /api/v1/events` & `GET /api/v1/events/:id` — Discover published events with server-computed eligibility and capacity, or manage/review events (`mine`, `pending`, `all`).
+  - `GET /api/v1/events/my/registrations` — Authenticated user's active registrations, opaque QR check-in tokens, attendance status, and earned certificates.
+  - `POST /api/v1/events`, `PATCH /api/v1/events/:id`, `POST /api/v1/events/:id/{poster,submit,approve,reject,cancel}` — Event lifecycle and department/club scope governance.
+  - `POST /api/v1/events/:id/register` & `DELETE /api/v1/events/:id/register` — Row-locked (`FOR UPDATE`) transactional registration preventing duplicate registration and capacity overbooking, with automatic waitlist promotion.
+  - `GET /api/v1/events/:id/registrations`, `POST /api/v1/events/:id/check-in`, `POST /api/v1/events/:id/certificates` — Authorized organizer roster, server-side QR token/time-window/duplicate check-in validation, and attendance-verified certificate + `StudentAchievement` issuance.
+
+## Planned Endpoints (Phases 9–14)
+
+- **Auth**: `/api/v1/auth/google`, `/api/v1/auth/login`, `/api/v1/auth/logout`, `/api/v1/auth/me`, `/api/v1/auth/refresh`, `/api/v1/auth/forgot-password`, `/api/v1/auth/reset-password`
+- **Users & Departments**: `/api/v1/users/me`, `/api/v1/users/me/onboarding`, `/api/v1/users`, `/api/v1/users/:id/status`, `/api/v1/users/:id/roles`, `/api/v1/departments`
+- **Announcements**: `/api/v1/announcements`, `/api/v1/announcements/:id/{submit,approve,reject,publish}`
+- **Events & QR**: `/api/v1/events`, `/api/v1/events/:id/{approve,register,registrations,check-in,certificates}`
+- **Clubs**: `/api/v1/clubs`, `/api/v1/clubs/:id/{coordinators,applications}`
+- **Lost & Found**: `/api/v1/lost-found`, `/api/v1/lost-found/:id/{matches,claims,resolve}`
+- **Complaints**: `/api/v1/complaints`, `/api/v1/complaints/:id/{assign,comments,status}`
+- **Opportunities**: `/api/v1/opportunities`, `/api/v1/opportunities/:id/{bookmark,applications}`
+- **Notifications**: `/api/v1/notifications`, `/api/v1/notifications/{read-all,:id/read}`, `/api/v1/notification-preferences`
+- **Achievements & Admin**: `/api/v1/achievements/me`, `/api/v1/admin/analytics/overview`, `/api/v1/admin/reports/{events,complaints}`, `/api/v1/admin/audit-logs`
