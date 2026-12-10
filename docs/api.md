@@ -58,8 +58,12 @@ All endpoints return a consistent JSON envelope:
   - `GET /api/v1/opportunities` & `GET /api/v1/opportunities/:id` — Search, filter, and explainable rule-based recommendations (`scope=recommended`) with department eligibility enforcement.
   - `POST /api/v1/opportunities`, `PATCH /api/v1/opportunities/:id`, `POST /api/v1/opportunities/:id/{submit,approve,reject}` — Publisher & approver workflows with `http`/`https` URL validation.
   - `POST /api/v1/opportunities/:id/bookmark`, `POST /api/v1/opportunities/:id/applications`, `PATCH /api/v1/opportunities/:id/applications/me` — Personal bookmarks and application status tracking.
+- **Notifications & Real-Time (`/api/v1/notifications`, `/api/v1/notification-preferences`, Socket.IO)**:
+  - `GET /api/v1/notifications`, `PATCH /api/v1/notifications/:id/read`, `POST /api/v1/notifications/read-all` — Personal notification history, unread count, and owner-restricted read updates.
+  - `GET /api/v1/notification-preferences` & `PATCH /api/v1/notification-preferences` — Delivery preference toggles.
+  - Socket.IO gateway authenticates `campusos_access` cookie on handshake and isolates each client strictly inside `user:<userId>`.
 
-## Planned Endpoints (Phases 13–14)
+## Planned Endpoints (Phase 14)
 
 - **Auth**: `/api/v1/auth/google`, `/api/v1/auth/login`, `/api/v1/auth/logout`, `/api/v1/auth/me`, `/api/v1/auth/refresh`, `/api/v1/auth/forgot-password`, `/api/v1/auth/reset-password`
 - **Users & Departments**: `/api/v1/users/me`, `/api/v1/users/me/onboarding`, `/api/v1/users`, `/api/v1/users/:id/status`, `/api/v1/users/:id/roles`, `/api/v1/departments`

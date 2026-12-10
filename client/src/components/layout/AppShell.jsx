@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '../common/Badge.jsx';
 import { useAuth } from '../../features/auth/useAuth.js';
+import { useNotifications } from '../../features/notifications/useNotifications.js';
 import { getNavigationForRole, ROLE_LABELS } from '../../lib/navigation.js';
 
 function SidebarContent({ navItems, activeRole, onRoleChange, roles, onNavigate }) {
@@ -90,6 +91,7 @@ function SidebarContent({ navItems, activeRole, onRoleChange, roles, onNavigate 
 
 export function AppShell({ title, breadcrumbs = [], children }) {
   const { user, activeRole, setActiveRole, logout } = useAuth();
+  const { unreadCount } = useNotifications();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const location = useLocation();
@@ -212,9 +214,14 @@ export function AppShell({ title, breadcrumbs = [], children }) {
             <Link
               to="/notifications"
               aria-label="Notifications"
-              className="rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50"
+              className="relative rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50"
             >
               <Bell className="h-4 w-4" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-700 px-1 text-[10px] font-bold text-white">
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              )}
             </Link>
 
             <div className="relative">

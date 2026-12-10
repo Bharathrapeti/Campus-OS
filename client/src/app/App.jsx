@@ -15,6 +15,8 @@ import { DashboardPage } from '../features/dashboard/DashboardPage.jsx';
 import { ModulePlaceholderPage } from '../features/dashboard/ModulePlaceholderPage.jsx';
 import { EventsPage } from '../features/events/EventsPage.jsx';
 import { LostFoundPage } from '../features/lost-found/LostFoundPage.jsx';
+import { NotificationProvider } from '../features/notifications/NotificationContext.jsx';
+import { NotificationsPage } from '../features/notifications/NotificationsPage.jsx';
 import { OpportunitiesPage } from '../features/opportunities/OpportunitiesPage.jsx';
 import { ProfilePage } from '../features/profile/ProfilePage.jsx';
 
@@ -177,11 +179,7 @@ export function AppRoutes() {
         path="/notifications"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Notifications"
-              phase="Phase 13"
-              description="Real-time Socket.IO alerts, notification history, and delivery preferences."
-            />
+            <NotificationsPage />
           </VerifiedRoute>
         }
       />
@@ -266,7 +264,9 @@ export function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <AppRoutes />
+        <NotificationProvider>
+          <AppRoutes />
+        </NotificationProvider>
       </AuthProvider>
     </BrowserRouter>
   );
