@@ -10,6 +10,7 @@ import { AuthPage } from '../features/auth/AuthPage.jsx';
 import { OnboardingPage } from '../features/auth/OnboardingPage.jsx';
 import { PendingVerificationPage } from '../features/auth/PendingVerificationPage.jsx';
 import { ClubsPage } from '../features/clubs/ClubsPage.jsx';
+import { ComplaintsPage } from '../features/complaints/ComplaintsPage.jsx';
 import { DashboardPage } from '../features/dashboard/DashboardPage.jsx';
 import { ModulePlaceholderPage } from '../features/dashboard/ModulePlaceholderPage.jsx';
 import { EventsPage } from '../features/events/EventsPage.jsx';
@@ -159,11 +160,7 @@ export function AppRoutes() {
         path="/complaints"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Complaints & Grievances"
-              phase="Phase 11"
-              description="Submit, track, assign, and resolve confidential campus grievances."
-            />
+            <ComplaintsPage />
           </VerifiedRoute>
         }
       />

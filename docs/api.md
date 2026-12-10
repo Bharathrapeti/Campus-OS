@@ -50,8 +50,12 @@ All endpoints return a consistent JSON envelope:
   - `GET /api/v1/lost-found`, `POST /api/v1/lost-found`, `GET /api/v1/lost-found/:id`, `POST /api/v1/lost-found/:id/image` — Privacy-safe lost/found listings (reporter emails omitted publicly) and magic-byte-validated photo uploads.
   - `GET /api/v1/lost-found/:id/matches` — Rule-based possible match suggestions (category, keywords, location, date proximity) with explicit verification disclaimer.
   - `POST /api/v1/lost-found/:id/claims`, `POST /api/v1/lost-found/:id/claims/:claimId/decision`, `POST /api/v1/lost-found/:id/resolve`, `PATCH /api/v1/lost-found/:id/moderate` — Confidential claim review, handover resolution, and moderator takedowns.
+- **Complaints (`/api/v1/complaints`)**:
+  - `POST /api/v1/complaints`, `GET /api/v1/complaints`, `GET /api/v1/complaints/:id` — Confidential and `ANONYMOUS_TO_DEPARTMENT` grievance submission and strictly scoped retrieval (reporter, assigned staff, department-scoped admin, or `SUPER_ADMIN`).
+  - `POST /api/v1/complaints/:id/evidence` & `GET /api/v1/complaints/:id/evidence` — Authorized-only evidence upload and protected download (never served via public `/files`).
+  - `POST /api/v1/complaints/:id/assign`, `POST /api/v1/complaints/:id/comments`, `PATCH /api/v1/complaints/:id/status` — Routing, internal staff notes (hidden from reporters), controlled status transitions, and immutable `ComplaintStatusHistory`.
 
-## Planned Endpoints (Phases 11–14)
+## Planned Endpoints (Phases 12–14)
 
 - **Auth**: `/api/v1/auth/google`, `/api/v1/auth/login`, `/api/v1/auth/logout`, `/api/v1/auth/me`, `/api/v1/auth/refresh`, `/api/v1/auth/forgot-password`, `/api/v1/auth/reset-password`
 - **Users & Departments**: `/api/v1/users/me`, `/api/v1/users/me/onboarding`, `/api/v1/users`, `/api/v1/users/:id/status`, `/api/v1/users/:id/roles`, `/api/v1/departments`
