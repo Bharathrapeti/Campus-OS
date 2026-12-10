@@ -11,7 +11,10 @@
     "test": "vitest run",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:seed": "node prisma/seed.js"
+    "prisma:migrate:deploy": "prisma migrate deploy",
+    "prisma:migrate:status": "prisma migrate status",
+    "prisma:seed": "node prisma/seed.js",
+    "prisma:bootstrap-rbac": "node prisma/bootstrapRbac.js"
   },
   "prisma": {
     "seed": "node prisma/seed.js"

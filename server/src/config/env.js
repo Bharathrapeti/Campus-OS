@@ -7,6 +7,8 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().int().positive().default(5000),
   CLIENT_ORIGIN: z.string().url().default('http://localhost:5173'),
+  TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+  COOKIE_SAME_SITE: z.enum(['lax', 'none']).default('lax'),
   JWT_ACCESS_SECRET: z.string().min(16).default('dev-only-campusos-access-secret-change-in-prod'),
   JWT_REFRESH_SECRET: z.string().min(16).default('dev-only-campusos-refresh-secret-change-in-prod'),
   ACCESS_TOKEN_TTL: z.string().default('15m'),

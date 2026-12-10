@@ -7,6 +7,8 @@ export const REFRESH_COOKIE_NAME = 'campusos_refresh';
 export const CSRF_COOKIE_NAME = 'campusos_csrf';
 
 const isProduction = env.NODE_ENV === 'production';
+const cookieSameSite = env.COOKIE_SAME_SITE;
+const cookieSecure = isProduction || cookieSameSite === 'none';
 
 export function hashToken(rawToken) {
   return crypto.createHash('sha256').update(rawToken).digest('hex');
@@ -59,24 +61,24 @@ export function setAuthCookies(res, { accessToken, refreshToken }) {
 
   res.cookie(ACCESS_COOKIE_NAME, accessToken, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: isProduction,
+    sameSite: cookieSameSite,
+    secure: cookieSecure,
     path: '/api/v1',
     maxAge: 15 * 60 * 1000,
   });
 
   res.cookie(REFRESH_COOKIE_NAME, refreshToken, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: isProduction,
+    sameSite: cookieSameSite,
+    secure: cookieSecure,
     path: '/api/v1/auth',
     maxAge: env.REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000,
   });
 
   res.cookie(CSRF_COOKIE_NAME, csrfToken, {
     httpOnly: false,
-    sameSite: 'lax',
-    secure: isProduction,
+    sameSite: cookieSameSite,
+    secure: cookieSecure,
     path: '/',
     maxAge: env.REFRESH_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000,
   });
@@ -84,8 +86,8 @@ export function setAuthCookies(res, { accessToken, refreshToken }) {
 
 export function clearAuthCookies(res) {
   const baseOptions = {
-    sameSite: 'lax',
-    secure: isProduction,
+    sameSite: cookieSameSite,
+    secure: cookieSecure,
   };
 
   res.clearCookie(ACCESS_COOKIE_NAME, { ...baseOptions, httpOnly: true, path: '/api/v1' });
