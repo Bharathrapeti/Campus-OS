@@ -5,7 +5,7 @@ All endpoints return a consistent JSON envelope:
 - Success: `{ "success": true, "data": ..., "meta": ... }`
 - Error: `{ "success": false, "error": { "code": "...", "message": "...", "fieldErrors": ... } }`
 
-## Implemented Endpoints (Phases 2–6)
+## Implemented Endpoints (Phases 2–14)
 
 - **Health**:
   - `GET /api/v1/health` — Returns service health status, environment, and UTC ISO timestamp.
@@ -62,8 +62,12 @@ All endpoints return a consistent JSON envelope:
   - `GET /api/v1/notifications`, `PATCH /api/v1/notifications/:id/read`, `POST /api/v1/notifications/read-all` — Personal notification history, unread count, and owner-restricted read updates.
   - `GET /api/v1/notification-preferences` & `PATCH /api/v1/notification-preferences` — Delivery preference toggles.
   - Socket.IO gateway authenticates `campusos_access` cookie on handshake and isolates each client strictly inside `user:<userId>`.
-
-## Planned Endpoints (Phase 14)
+- **Achievements & Portfolio (`/api/v1/achievements`)**:
+  - `GET /api/v1/achievements/me`, `GET /api/v1/achievements/portfolio/:userId`, `PATCH /api/v1/achievements/:id/visibility`, `POST /api/v1/achievements` — Verified student achievements, certificates, activity records, and owner-controlled public visibility.
+- **Analytics, Reports & Governance (`/api/v1/admin`)**:
+  - `GET /api/v1/admin/analytics/overview` — Live PostgreSQL participation, attendance, club, and complaint metrics scoped by role/department.
+  - `GET /api/v1/admin/reports/events` & `GET /api/v1/admin/reports/complaints` — JSON and formula-safe CSV exports (`?format=csv`).
+  - `GET /api/v1/admin/audit-logs` & `GET /api/v1/admin/settings` — Immutable audit trail and runtime security config summary (`SUPER_ADMIN` only).
 
 - **Auth**: `/api/v1/auth/google`, `/api/v1/auth/login`, `/api/v1/auth/logout`, `/api/v1/auth/me`, `/api/v1/auth/refresh`, `/api/v1/auth/forgot-password`, `/api/v1/auth/reset-password`
 - **Users & Departments**: `/api/v1/users/me`, `/api/v1/users/me/onboarding`, `/api/v1/users`, `/api/v1/users/:id/status`, `/api/v1/users/:id/roles`, `/api/v1/departments`

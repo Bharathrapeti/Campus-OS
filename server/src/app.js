@@ -8,6 +8,8 @@ import { verifyOriginCsrf } from './middleware/csrf.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { notFoundHandler } from './middleware/notFound.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
+import achievementsRouter from './modules/achievements/achievements.routes.js';
+import analyticsRouter from './modules/analytics/analytics.routes.js';
 import announcementsRouter from './modules/announcements/announcements.routes.js';
 import clubsRouter from './modules/clubs/clubs.routes.js';
 import complaintsRouter from './modules/complaints/complaints.routes.js';
@@ -68,6 +70,8 @@ export function createApp({ verifyGoogleIdToken } = {}) {
   app.use('/api/v1/opportunities', opportunitiesRouter);
   app.use('/api/v1/notifications', notificationsRouter);
   app.use('/api/v1/notification-preferences', notificationPreferencesRouter);
+  app.use('/api/v1/achievements', achievementsRouter);
+  app.use('/api/v1/admin', analyticsRouter);
   app.use('/api/v1/files', filesRouter);
 
   app.use(notFoundHandler);

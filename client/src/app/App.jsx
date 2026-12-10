@@ -1,6 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { CardSkeleton } from '../components/feedback/Skeleton.jsx';
+import { ActivitiesPortfolioPage } from '../features/achievements/ActivitiesPortfolioPage.jsx';
+import { AuditLogsPage } from '../features/admin/AuditLogsPage.jsx';
 import { DepartmentsAdminPage } from '../features/admin/DepartmentsAdminPage.jsx';
+import { PlatformSettingsPage } from '../features/admin/PlatformSettingsPage.jsx';
+import { ReportsAnalyticsPage } from '../features/admin/ReportsAnalyticsPage.jsx';
 import { StudentsDirectoryPage } from '../features/admin/StudentsDirectoryPage.jsx';
 import { UsersAdminPage } from '../features/admin/UsersAdminPage.jsx';
 import { AnnouncementsPage } from '../features/announcements/AnnouncementsPage.jsx';
@@ -12,7 +16,6 @@ import { PendingVerificationPage } from '../features/auth/PendingVerificationPag
 import { ClubsPage } from '../features/clubs/ClubsPage.jsx';
 import { ComplaintsPage } from '../features/complaints/ComplaintsPage.jsx';
 import { DashboardPage } from '../features/dashboard/DashboardPage.jsx';
-import { ModulePlaceholderPage } from '../features/dashboard/ModulePlaceholderPage.jsx';
 import { EventsPage } from '../features/events/EventsPage.jsx';
 import { LostFoundPage } from '../features/lost-found/LostFoundPage.jsx';
 import { NotificationProvider } from '../features/notifications/NotificationContext.jsx';
@@ -187,11 +190,7 @@ export function AppRoutes() {
         path="/activities"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="My Activities & Portfolio"
-              phase="Phase 14"
-              description="Verified campus participation, positions, and certificates."
-            />
+            <ActivitiesPortfolioPage />
           </VerifiedRoute>
         }
       />
@@ -207,11 +206,7 @@ export function AppRoutes() {
         path="/reports"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Reports & Analytics"
-              phase="Phase 14"
-              description="Role-scoped participation, attendance, and resolution metrics."
-            />
+            <ReportsAnalyticsPage />
           </VerifiedRoute>
         }
       />
@@ -235,11 +230,7 @@ export function AppRoutes() {
         path="/admin/audit-logs"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Audit Logs"
-              phase="Phase 14"
-              description="Immutable record of sensitive administrative and security actions."
-            />
+            <AuditLogsPage />
           </VerifiedRoute>
         }
       />
@@ -247,11 +238,7 @@ export function AppRoutes() {
         path="/admin/settings"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Platform Settings"
-              phase="Phase 14"
-              description="Configure college verification and retention settings."
-            />
+            <PlatformSettingsPage />
           </VerifiedRoute>
         }
       />
