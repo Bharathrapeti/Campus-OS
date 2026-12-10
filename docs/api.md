@@ -54,8 +54,12 @@ All endpoints return a consistent JSON envelope:
   - `POST /api/v1/complaints`, `GET /api/v1/complaints`, `GET /api/v1/complaints/:id` — Confidential and `ANONYMOUS_TO_DEPARTMENT` grievance submission and strictly scoped retrieval (reporter, assigned staff, department-scoped admin, or `SUPER_ADMIN`).
   - `POST /api/v1/complaints/:id/evidence` & `GET /api/v1/complaints/:id/evidence` — Authorized-only evidence upload and protected download (never served via public `/files`).
   - `POST /api/v1/complaints/:id/assign`, `POST /api/v1/complaints/:id/comments`, `PATCH /api/v1/complaints/:id/status` — Routing, internal staff notes (hidden from reporters), controlled status transitions, and immutable `ComplaintStatusHistory`.
+- **Opportunities (`/api/v1/opportunities`)**:
+  - `GET /api/v1/opportunities` & `GET /api/v1/opportunities/:id` — Search, filter, and explainable rule-based recommendations (`scope=recommended`) with department eligibility enforcement.
+  - `POST /api/v1/opportunities`, `PATCH /api/v1/opportunities/:id`, `POST /api/v1/opportunities/:id/{submit,approve,reject}` — Publisher & approver workflows with `http`/`https` URL validation.
+  - `POST /api/v1/opportunities/:id/bookmark`, `POST /api/v1/opportunities/:id/applications`, `PATCH /api/v1/opportunities/:id/applications/me` — Personal bookmarks and application status tracking.
 
-## Planned Endpoints (Phases 12–14)
+## Planned Endpoints (Phases 13–14)
 
 - **Auth**: `/api/v1/auth/google`, `/api/v1/auth/login`, `/api/v1/auth/logout`, `/api/v1/auth/me`, `/api/v1/auth/refresh`, `/api/v1/auth/forgot-password`, `/api/v1/auth/reset-password`
 - **Users & Departments**: `/api/v1/users/me`, `/api/v1/users/me/onboarding`, `/api/v1/users`, `/api/v1/users/:id/status`, `/api/v1/users/:id/roles`, `/api/v1/departments`

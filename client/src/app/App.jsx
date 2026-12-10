@@ -15,6 +15,7 @@ import { DashboardPage } from '../features/dashboard/DashboardPage.jsx';
 import { ModulePlaceholderPage } from '../features/dashboard/ModulePlaceholderPage.jsx';
 import { EventsPage } from '../features/events/EventsPage.jsx';
 import { LostFoundPage } from '../features/lost-found/LostFoundPage.jsx';
+import { OpportunitiesPage } from '../features/opportunities/OpportunitiesPage.jsx';
 import { ProfilePage } from '../features/profile/ProfilePage.jsx';
 
 function FullPageLoader() {
@@ -168,11 +169,7 @@ export function AppRoutes() {
         path="/opportunities"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Opportunities"
-              phase="Phase 12"
-              description="Internships, hackathons, scholarships, and explainable skill recommendations."
-            />
+            <OpportunitiesPage />
           </VerifiedRoute>
         }
       />
