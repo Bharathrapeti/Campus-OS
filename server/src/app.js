@@ -9,6 +9,7 @@ import { errorHandler } from './middleware/errorHandler.js';
 import { notFoundHandler } from './middleware/notFound.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import announcementsRouter from './modules/announcements/announcements.routes.js';
+import clubsRouter from './modules/clubs/clubs.routes.js';
 import departmentsRouter from './modules/departments/departments.routes.js';
 import eventsRouter from './modules/events/events.routes.js';
 import filesRouter from './modules/files/files.routes.js';
@@ -56,6 +57,7 @@ export function createApp({ verifyGoogleIdToken } = {}) {
   app.use('/api/v1/departments', departmentsRouter);
   app.use('/api/v1/announcements', announcementsRouter);
   app.use('/api/v1/events', eventsRouter);
+  app.use('/api/v1/clubs', clubsRouter);
   app.use('/api/v1/files', filesRouter);
 
   app.use(notFoundHandler);

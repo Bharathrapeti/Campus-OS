@@ -9,6 +9,7 @@ import { useAuth } from '../features/auth/useAuth.js';
 import { AuthPage } from '../features/auth/AuthPage.jsx';
 import { OnboardingPage } from '../features/auth/OnboardingPage.jsx';
 import { PendingVerificationPage } from '../features/auth/PendingVerificationPage.jsx';
+import { ClubsPage } from '../features/clubs/ClubsPage.jsx';
 import { DashboardPage } from '../features/dashboard/DashboardPage.jsx';
 import { ModulePlaceholderPage } from '../features/dashboard/ModulePlaceholderPage.jsx';
 import { EventsPage } from '../features/events/EventsPage.jsx';
@@ -125,11 +126,7 @@ export function AppRoutes() {
         path="/clubs"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Clubs"
-              phase="Phase 9"
-              description="Student clubs, membership applications, and coordinator management."
-            />
+            <ClubsPage />
           </VerifiedRoute>
         }
       />
@@ -137,11 +134,7 @@ export function AppRoutes() {
         path="/clubs/members"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Club Members"
-              phase="Phase 9"
-              description="Manage active members and club positions."
-            />
+            <ClubsPage defaultTab="mine" />
           </VerifiedRoute>
         }
       />
@@ -149,11 +142,7 @@ export function AppRoutes() {
         path="/clubs/applications"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Club Applications"
-              phase="Phase 9"
-              description="Review pending membership applications for your assigned club."
-            />
+            <ClubsPage defaultTab="mine" />
           </VerifiedRoute>
         }
       />

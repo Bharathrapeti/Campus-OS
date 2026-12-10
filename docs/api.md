@@ -42,8 +42,12 @@ All endpoints return a consistent JSON envelope:
   - `POST /api/v1/events`, `PATCH /api/v1/events/:id`, `POST /api/v1/events/:id/{poster,submit,approve,reject,cancel}` — Event lifecycle and department/club scope governance.
   - `POST /api/v1/events/:id/register` & `DELETE /api/v1/events/:id/register` — Row-locked (`FOR UPDATE`) transactional registration preventing duplicate registration and capacity overbooking, with automatic waitlist promotion.
   - `GET /api/v1/events/:id/registrations`, `POST /api/v1/events/:id/check-in`, `POST /api/v1/events/:id/certificates` — Authorized organizer roster, server-side QR token/time-window/duplicate check-in validation, and attendance-verified certificate + `StudentAchievement` issuance.
+- **Clubs (`/api/v1/clubs`)**:
+  - `GET /api/v1/clubs` & `GET /api/v1/clubs/:id` — Discover active clubs or inspect coordinator/pending clubs.
+  - `POST /api/v1/clubs`, `POST /api/v1/clubs/:id/approve`, `PATCH /api/v1/clubs/:id`, `POST /api/v1/clubs/:id/coordinators` — Club creation/approval, coordinator assignment, and strictly club-scoped profile updates.
+  - `POST /api/v1/clubs/:id/positions`, `POST /api/v1/clubs/:id/applications`, `GET /api/v1/clubs/:id/applications`, `POST /api/v1/clubs/:id/applications/:applicationId/decision`, `GET /api/v1/clubs/:id/members`, `PATCH /api/v1/clubs/:id/members/:membershipId` — Membership applications, coordinator decisions, club positions, and verified leadership achievements.
 
-## Planned Endpoints (Phases 9–14)
+## Planned Endpoints (Phases 10–14)
 
 - **Auth**: `/api/v1/auth/google`, `/api/v1/auth/login`, `/api/v1/auth/logout`, `/api/v1/auth/me`, `/api/v1/auth/refresh`, `/api/v1/auth/forgot-password`, `/api/v1/auth/reset-password`
 - **Users & Departments**: `/api/v1/users/me`, `/api/v1/users/me/onboarding`, `/api/v1/users`, `/api/v1/users/:id/status`, `/api/v1/users/:id/roles`, `/api/v1/departments`
