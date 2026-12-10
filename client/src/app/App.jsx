@@ -13,6 +13,7 @@ import { ClubsPage } from '../features/clubs/ClubsPage.jsx';
 import { DashboardPage } from '../features/dashboard/DashboardPage.jsx';
 import { ModulePlaceholderPage } from '../features/dashboard/ModulePlaceholderPage.jsx';
 import { EventsPage } from '../features/events/EventsPage.jsx';
+import { LostFoundPage } from '../features/lost-found/LostFoundPage.jsx';
 import { ProfilePage } from '../features/profile/ProfilePage.jsx';
 
 function FullPageLoader() {
@@ -150,11 +151,7 @@ export function AppRoutes() {
         path="/lost-found"
         element={
           <VerifiedRoute>
-            <ModulePlaceholderPage
-              title="Lost & Found"
-              phase="Phase 10"
-              description="Report lost or found belongings, review match suggestions, and resolve claims."
-            />
+            <LostFoundPage />
           </VerifiedRoute>
         }
       />

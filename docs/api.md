@@ -46,8 +46,12 @@ All endpoints return a consistent JSON envelope:
   - `GET /api/v1/clubs` & `GET /api/v1/clubs/:id` — Discover active clubs or inspect coordinator/pending clubs.
   - `POST /api/v1/clubs`, `POST /api/v1/clubs/:id/approve`, `PATCH /api/v1/clubs/:id`, `POST /api/v1/clubs/:id/coordinators` — Club creation/approval, coordinator assignment, and strictly club-scoped profile updates.
   - `POST /api/v1/clubs/:id/positions`, `POST /api/v1/clubs/:id/applications`, `GET /api/v1/clubs/:id/applications`, `POST /api/v1/clubs/:id/applications/:applicationId/decision`, `GET /api/v1/clubs/:id/members`, `PATCH /api/v1/clubs/:id/members/:membershipId` — Membership applications, coordinator decisions, club positions, and verified leadership achievements.
+- **Lost & Found (`/api/v1/lost-found`)**:
+  - `GET /api/v1/lost-found`, `POST /api/v1/lost-found`, `GET /api/v1/lost-found/:id`, `POST /api/v1/lost-found/:id/image` — Privacy-safe lost/found listings (reporter emails omitted publicly) and magic-byte-validated photo uploads.
+  - `GET /api/v1/lost-found/:id/matches` — Rule-based possible match suggestions (category, keywords, location, date proximity) with explicit verification disclaimer.
+  - `POST /api/v1/lost-found/:id/claims`, `POST /api/v1/lost-found/:id/claims/:claimId/decision`, `POST /api/v1/lost-found/:id/resolve`, `PATCH /api/v1/lost-found/:id/moderate` — Confidential claim review, handover resolution, and moderator takedowns.
 
-## Planned Endpoints (Phases 10–14)
+## Planned Endpoints (Phases 11–14)
 
 - **Auth**: `/api/v1/auth/google`, `/api/v1/auth/login`, `/api/v1/auth/logout`, `/api/v1/auth/me`, `/api/v1/auth/refresh`, `/api/v1/auth/forgot-password`, `/api/v1/auth/reset-password`
 - **Users & Departments**: `/api/v1/users/me`, `/api/v1/users/me/onboarding`, `/api/v1/users`, `/api/v1/users/:id/status`, `/api/v1/users/:id/roles`, `/api/v1/departments`

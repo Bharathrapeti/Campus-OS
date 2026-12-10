@@ -13,6 +13,7 @@ import clubsRouter from './modules/clubs/clubs.routes.js';
 import departmentsRouter from './modules/departments/departments.routes.js';
 import eventsRouter from './modules/events/events.routes.js';
 import filesRouter from './modules/files/files.routes.js';
+import lostFoundRouter from './modules/lost-found/lostFound.routes.js';
 import usersRouter from './modules/users/users.routes.js';
 import { sendSuccess } from './shared/response.js';
 
@@ -58,6 +59,7 @@ export function createApp({ verifyGoogleIdToken } = {}) {
   app.use('/api/v1/announcements', announcementsRouter);
   app.use('/api/v1/events', eventsRouter);
   app.use('/api/v1/clubs', clubsRouter);
+  app.use('/api/v1/lost-found', lostFoundRouter);
   app.use('/api/v1/files', filesRouter);
 
   app.use(notFoundHandler);

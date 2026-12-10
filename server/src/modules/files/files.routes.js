@@ -6,7 +6,7 @@ import { getUploadBaseDir } from '../../utils/storage.js';
 
 const router = Router();
 
-const ALLOWED_FOLDERS = new Set(['avatars', 'attachments']);
+const ALLOWED_FOLDERS = new Set(['avatars', 'attachments', 'lost-found']);
 const SAFE_FILENAME_RE = /^[a-zA-Z0-9_-]+\.(png|jpg|webp|pdf)$/;
 
 const CONTENT_TYPES = {
