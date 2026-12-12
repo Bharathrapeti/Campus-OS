@@ -5,7 +5,7 @@
   "type": "module",
   "description": "CampusOS Express API server",
   "scripts": {
-    "dev": "node --watch src/server.js",
+    "dev": "node --watch-path=src src/server.js",
     "start": "node src/server.js",
     "lint": "eslint src tests",
     "test": "vitest run",
